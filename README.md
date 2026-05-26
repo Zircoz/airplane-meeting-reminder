@@ -3,7 +3,7 @@
 > [!NOTE]
 > It is a Windows port of https://github.com/conniexu444/meeting-reminder.
 
-<video src="Assets/demo.mp4" width="700" autoplay loop muted playsinline></video>
+![Demo](Assets/demo.gif)
 
 Meeting Reminder adds a little joy to your workday: right before a meeting, a
 hand-drawn blue airplane flies across your screen pulling a banner like **"Standup in 5 min"**
