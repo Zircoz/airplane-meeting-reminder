@@ -11,6 +11,8 @@ hand-drawn blue airplane flies across your screen pulling a banner like **"Stand
 It lives quietly in your system tray and checks your Outlook calendar for you.
 It works with whatever accounts Outlook already has connected (Microsoft 365, Google Calendar and more).
 
+[Download MeetingReminder v1.0.0](https://github.com/shtannikov/airplane-meeting-reminder/releases/tag/v1.0.0)
+
 ## Requirements
 
 - **Windows 10 or 11**
