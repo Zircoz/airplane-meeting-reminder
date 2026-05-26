@@ -1,4 +1,4 @@
-name: Publish Windows EXE
+name: Publish Windows ZIP
 
 on:
   workflow_dispatch:
@@ -35,17 +35,26 @@ jobs:
           /p:PublishTrimmed=false
           -o .\artifacts\publish
 
-      - name: Upload executable artifact
+      - name: Create ZIP package
+        shell: pwsh
+        run: |
+          $zipPath = ".\artifacts\MeetingReminder-win-x64.zip"
+          if (Test-Path $zipPath) {
+            Remove-Item $zipPath -Force
+          }
+          Compress-Archive -Path .\artifacts\publish\* -DestinationPath $zipPath
+
+      - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
           name: MeetingReminder-win-x64
-          path: .\artifacts\publish\MeetingReminder.exe
+          path: .\artifacts\MeetingReminder-win-x64.zip
           if-no-files-found: error
           retention-days: 30
 
-      - name: Publish EXE to GitHub Release
+      - name: Publish ZIP to GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: .\artifacts\publish\MeetingReminder.exe
+          files: .\artifacts\MeetingReminder-win-x64.zip
           generate_release_notes: true
