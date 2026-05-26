@@ -13,6 +13,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ApplicationDefinition Include="src\App.xaml" />
     <Resource Include="Assets\airplane.png" />
     <Resource Include="Assets\banner.png" />
     <Resource Include="Assets\icon_32.png" />

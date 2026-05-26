@@ -2,5 +2,5 @@ namespace MeetingReminder;
 
 public interface ICalendarSourceProvider
 {
-    Task<IReadOnlyList<CalendarEvent>> FetchUpcomingEventsAsync();
+  Task<IReadOnlyList<CalendarEvent>> FetchUpcomingEventsAsync();
 }

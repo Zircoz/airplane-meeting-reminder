@@ -6,6 +6,11 @@ on:
     branches:
       - main
       - master
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
 
 jobs:
   publish:
@@ -37,3 +42,10 @@ jobs:
           path: .\artifacts\publish\MeetingReminder.exe
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish EXE to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: .\artifacts\publish\MeetingReminder.exe
+          generate_release_notes: true
